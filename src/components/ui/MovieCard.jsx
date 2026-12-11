@@ -1,6 +1,8 @@
 import { FaStar, FaPlay } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const MovieCard = ({ just, movie, featured }) => {
+  const navigate = useNavigate();
   return (
     <>
       {just && (
@@ -56,7 +58,7 @@ const MovieCard = ({ just, movie, featured }) => {
         </div>
       )}
       {movie && (
-        <div className="group min-w-0 cursor-pointer">
+        <div className="group min-w-0 cursor-pointer" onClick={() => navigate(`/${movie.type}/${movie.id}`)}>
           {/* Poster */}
           <div className="relative aspect-video overflow-hidden rounded-xl bg-[#1c1c1c]">
             <img
